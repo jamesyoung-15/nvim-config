@@ -41,6 +41,14 @@ do
   -- Enable break indent
   vim.o.breakindent = true
 
+  -- Default indentation: 4 spaces. Languages with their own conventions (YAML 2 spaces)
+  -- see `:help 'shiftwidth'`
+  vim.o.expandtab = true -- Insert spaces instead of tab characters
+  vim.o.shiftwidth = 4 -- Indent amount for >>, <<, and auto-indent
+  vim.o.tabstop = 4 -- How wide an actual tab character is displayed
+  vim.o.softtabstop = 4 -- How far <Tab>/<BS> move while typing
+
+
   -- Enable undo/redo changes even after closing and reopening a file
   vim.o.undofile = true
 
@@ -881,7 +889,7 @@ do
       -- <c-k>: Toggle signature help
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
-      preset = 'super-tab',
+      preset = 'default',
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
