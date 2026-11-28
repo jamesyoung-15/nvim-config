@@ -201,6 +201,10 @@ end
 -- SECTION 3: PLUGIN MANAGER INTRO
 -- vim.pack intro, build hooks
 -- ============================================================
+
+-- return early if using vscode nvim extension
+if vim.g.vscode then return end
+
 do
   -- [[ Intro to `vim.pack` ]]
   -- `vim.pack` is a new plugin manager built into Neovim,
