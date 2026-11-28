@@ -22,6 +22,7 @@ Plugins installed via `vim.pack` (see `nvim-pack-lock.json` for pinned versions)
 - **plenary.nvim** - Lua utility library that Telescope depends on
 - **telescope-fzf-native.nvim** - Faster fuzzy matching for Telescope (only built if `make` exists)
 - **telescope-ui-select.nvim** - Uses Telescope for Nvim's selection menus, like LSP code actions
+- **nvim-tree.lua** - VSCode-style file explorer sidebar, toggled with `<leader>e` (replaces the built-in netrw)
 
 ## LSP
 

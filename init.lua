@@ -3,6 +3,10 @@
 -- Core Neovim settings, leaders, options
 -- ============================================================
 do
+  -- Disable netrw (built-in file browser) so nvim-tree handles directories, see `:help nvim-tree-netrw`
+  vim.g.loaded_netrw = 1
+  vim.g.loaded_netrwPlugin = 1
+
   -- Enable faster startup by caching compiled Lua modules
   vim.loader.enable()
 
@@ -575,6 +579,14 @@ do
 
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
+
+  -- [[ File Explorer ]]
+  --  VSCode-style file tree. Press `g?` inside the tree for its keymaps, see `:help nvim-tree`
+  vim.pack.add { gh 'nvim-tree/nvim-tree.lua' }
+  require('nvim-tree').setup {
+    update_focused_file = { enable = true }, -- Highlight the current file in the tree
+  }
+  vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<CR>', { desc = 'Toggle file [E]xplorer' })
 end
 
 -- ============================================================
